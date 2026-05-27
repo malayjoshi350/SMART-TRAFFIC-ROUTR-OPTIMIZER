@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic Optimizer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            text-align: center;
+        }
+
+        .box {
+            margin: 100px auto;
+            padding: 30px;
+            width: 350px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px #ccc;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        select, button {
+            width: 80%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2> Route Optimizer</h2>
+
+    <select id="src">
+        <option value="0">GEHU</option>
+        <option value="1">ISBT</option>
+        <option value="2">Clement</option>
+        <option value="3">Balliwala</option>
+        <option value="4">GEU</option>
+    </select>
+
+    <select id="dest">
+        <option value="0">GEHU</option>
+        <option value="1">ISBT</option>
+        <option value="2">Clement</option>
+        <option value="3">Balliwala</option>
+        <option value="4">GEU</option>
+    </select>
+
+    <button onclick="saveInput()">Find Route</button>
+</div>
+
+<script>
+function saveInput() {
+    let src = document.getElementById("src").value;
+    let dest = document.getElementById("dest").value;
+
+    let blob = new Blob([src + " " + dest], { type: "text/plain" });
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "input.txt";
+    link.click();
+
+    alert("Input saved! Now run program.");
+}
+</script>
+
+</body>
+</html>
